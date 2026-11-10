@@ -1,6 +1,6 @@
-# Nereo — personal digital space
+# Nereo — portfolio
 
-A static personal website for web experiments, AI exploration, and side projects.
+A static personal site. Technology, AI, and operating-system testing.
 Built with semantic HTML, CSS, and vanilla JavaScript. No dependencies, external
 fonts, framework, installation, or build step.
 
@@ -16,16 +16,16 @@ Then visit http://127.0.0.1:8765.
 
 ## Files
 
-- `index.html`: homepage, sandbox notes, about, and contact.
-- `style.css`: shared design tokens, layout, themes, and responsive rules.
-- `script.js`: optional theme persistence, Frankfurt time, orbital study.
+- `index.html`: statement, focus, work, and contact.
+- `style.css`: shared type, color, layout, and both themes.
+- `script.js`: theme persistence and Frankfurt time.
 - `space-game.html`, `game.css`, `game.js`: standalone Canvas game.
-- `impressum.html`: existing legal content with the shared site layout.
-- `assets/images/Skulli.png`: original favicon and signature.
+- `impressum.html`: legal content with the shared site layout.
+- `assets/images/Skulli.png`: favicon.
 
-Homepage content, navigation, and experiment disclosures work without JavaScript.
-The orbital control, theme switch, clock, and game require JavaScript. The theme
-and personal best score are stored locally when browser storage is available.
-Reduced-motion preferences disable the orbital introduction and smooth scrolling.
+Homepage content and navigation work without JavaScript. The theme switch,
+clock, and game require JavaScript. The theme and personal best score are
+stored locally when browser storage is available.
 
-Edit CSS custom properties in `:root` and `[data-theme=dark]` to change the palette.
+The default theme is dark. Edit the custom properties in `:root` and
+`[data-theme=light]` to change the palette. Type is Courier New.

@@ -1,26 +1,37 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0c0c" />
   <title>Impressum — Nereo</title>
   <link rel="icon" type="image/png" href="assets/images/Skulli.png" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') document.documentElement.dataset.theme = storedTheme;
+    } catch (e) {}
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="Nereo home">nereo<span aria-hidden="true">✳</span></a>
-    <span class="header-note mono">An independent digital space</span>
-    <nav aria-label="Main navigation"><a href="index.html#projects">Sandbox <span>01</span></a><a href="index.html#about">About <span>02</span></a><a href="index.html#contact">Contact <span>↗</span></a></nav>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+    <a class="wordmark" href="index.html" aria-label="Nereo home">nereo</a>
+    <span class="header-note">Frankfurt <time id="local-time"></time></span>
+    <nav aria-label="Main navigation">
+      <a href="index.html#focus">Focus</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="true">Light</button>
   </header>
 
   <main id="main" class="subpage-main wrap">
     <section class="section">
       <div class="container">
         <div class="impressum-container">
-          <header class="subpage-heading"><p class="eyebrow mono">NEREO / RECHTLICHES</p><h1>Impressum</h1>
+          <header class="subpage-heading"><p class="eyebrow">Nereo / Rechtliches</p><h1>Impressum</h1>
           <p class="impressum-subtitle">(für private, nicht-kommerzielle Website)</p></header>
           
           <div class="legal-content">
@@ -67,7 +78,7 @@
     </section>
   </main>
 
-  <footer class="site-footer wrap"><span class="mono">© 2026 Nereo · Always a work in progress.</span><a href="#top" class="footer-skull" aria-label="Back to top"><img src="assets/images/Skulli.png" width="30" height="30" alt=""></a><a href="impressum.html">Impressum ↗</a></footer>
+  <footer class="site-footer wrap"><span>© 2026 Nereo · Work in progress.</span><a href="impressum.html">Impressum</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
