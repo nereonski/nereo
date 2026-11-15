@@ -2,7 +2,7 @@
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
-  let theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+  let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
 
   function applyTheme() {
     root.dataset.theme = theme;
