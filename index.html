@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nereo Kosinski. A minimal portfolio from Frankfurt: technology, AI, and testing Windows, macOS, and Linux.">
+  <meta name="description" data-i18n-content="meta.description" content="Nereo Kosinski. A minimal portfolio from Frankfurt: technology, AI, and testing Windows, macOS, and Linux.">
   <meta name="theme-color" content="#f3f3f0">
   <title>Nereo Kosinski</title>
   <link rel="icon" href="assets/images/Skulli.png">
@@ -12,62 +12,76 @@
     try {
       var storedTheme = localStorage.getItem('theme');
       if (storedTheme === 'light' || storedTheme === 'dark') document.documentElement.dataset.theme = storedTheme;
+      var storedLang = localStorage.getItem('lang');
+      if (storedLang === 'en' || storedLang === 'de' || storedLang === 'es') document.documentElement.lang = storedLang;
+      else {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length; i++) {
+          var base = String(prefs[i]).toLowerCase().split('-')[0];
+          if (base === 'en' || base === 'de' || base === 'es') { document.documentElement.lang = base; break; }
+        }
+      }
     } catch (e) {}
   </script>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="Nereo home">nereo</a>
+    <a class="wordmark" href="index.html" aria-label="Nereo home" data-i18n-attr="aria-label:home.label">nereo</a>
     <span class="header-note">Frankfurt <time id="local-time"></time></span>
-    <nav aria-label="Main navigation">
-      <a href="#focus">Focus</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+    <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+      <a href="#focus" data-i18n="nav.focus">Focus</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
     <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
   </header>
   <main id="main">
     <section class="statement wrap" aria-labelledby="intro-title">
       <h1 id="intro-title">Nereo Kosinski</h1>
-      <p>Interested in technology, AI, and operating systems.</p>
-      <p>I test Windows, macOS, and Linux distributions and pay attention to how the same work feels on each.</p>
-      <p class="note">By day I work in international air cargo logistics.</p>
+      <p data-i18n="intro.1">Interested in technology, AI, and operating systems.</p>
+      <p data-i18n="intro.2">I test Windows, macOS, and Linux distributions and pay attention to how the same work feels on each.</p>
+      <p class="note" data-i18n="intro.note">By day I work in international air cargo logistics.</p>
     </section>
     <section id="focus" class="wrap band" aria-labelledby="focus-title">
-      <h2 id="focus-title">Focus</h2>
+      <h2 id="focus-title" data-i18n="nav.focus">Focus</h2>
       <dl class="rows">
         <div>
-          <dt>Technology</dt>
-          <dd>Web development, digital systems, and how software is put together.</dd>
+          <dt data-i18n="focus.tech">Technology</dt>
+          <dd data-i18n="focus.tech.d">Web development, digital systems, and how software is put together.</dd>
         </div>
         <div>
-          <dt>AI</dt>
-          <dd>Using AI tools to explore ideas, work through code, and check the result.</dd>
+          <dt data-i18n="focus.ai">AI</dt>
+          <dd data-i18n="focus.ai.d">Using AI tools to explore ideas, work through code, and check the result.</dd>
         </div>
         <div>
-          <dt>Operating systems</dt>
-          <dd>Installing and comparing Windows, macOS, and Linux distributions.</dd>
+          <dt data-i18n="focus.os">Operating systems</dt>
+          <dd data-i18n="focus.os.d">Installing and comparing Windows, macOS, and Linux distributions.</dd>
         </div>
       </dl>
     </section>
     <section id="work" class="wrap band" aria-labelledby="work-title">
-      <h2 id="work-title">Work</h2>
+      <h2 id="work-title" data-i18n="nav.work">Work</h2>
       <ul class="rows work-list">
         <li>
-          <a href="https://github.com/nereonski/nereo">This site</a>
-          <p>Static portfolio in HTML, CSS, and JavaScript.</p>
+          <a href="https://github.com/nereonski/nereo" data-i18n="work.site">This site</a>
+          <p data-i18n="work.site.d">Static portfolio in HTML, CSS, and JavaScript.</p>
         </li>
         <li>
           <a href="space-game.html">Space Game</a>
-          <p>A small Canvas shooter in vanilla JavaScript.</p>
+          <p data-i18n="work.game.d">A small Canvas shooter in vanilla JavaScript.</p>
         </li>
       </ul>
     </section>
     <section id="contact" class="wrap band" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p>A question or a note is welcome.</p>
+      <h2 id="contact-title" data-i18n="nav.contact">Contact</h2>
+      <p data-i18n="contact.text">A question or a note is welcome.</p>
       <a class="email-link" href="mailto:hi@nereo.me">hi@nereo.me</a>
       <div class="social-links">
         <a href="https://github.com/nereonski">GitHub</a>
@@ -76,7 +90,7 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <span>© 2026 Nereo · Work in progress.</span>
+    <span data-i18n="footer.note">© 2026 Nereo · Work in progress.</span>
     <a href="impressum.html">Impressum</a>
   </footer>
 </body>

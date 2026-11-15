@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,23 +11,37 @@
     try {
       var storedTheme = localStorage.getItem('theme');
       if (storedTheme === 'light' || storedTheme === 'dark') document.documentElement.dataset.theme = storedTheme;
+      var storedLang = localStorage.getItem('lang');
+      if (storedLang === 'en' || storedLang === 'de' || storedLang === 'es') document.documentElement.lang = storedLang;
+      else {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length; i++) {
+          var base = String(prefs[i]).toLowerCase().split('-')[0];
+          if (base === 'en' || base === 'de' || base === 'es') { document.documentElement.lang = base; break; }
+        }
+      }
     } catch (e) {}
   </script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="Nereo home">nereo</a>
+    <a class="wordmark" href="index.html" aria-label="Nereo home" data-i18n-attr="aria-label:home.label">nereo</a>
     <span class="header-note">Frankfurt <time id="local-time"></time></span>
-    <nav aria-label="Main navigation">
-      <a href="index.html#focus">Focus</a>
-      <a href="index.html#work">Work</a>
-      <a href="index.html#contact">Contact</a>
+    <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html#focus" data-i18n="nav.focus">Focus</a>
+      <a href="index.html#work" data-i18n="nav.work">Work</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
     <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
   </header>
 
-  <main id="main" class="subpage-main wrap">
+  <main id="main" class="subpage-main wrap" lang="de">
     <section class="section">
       <div class="container">
         <div class="impressum-container">
@@ -78,7 +92,7 @@
     </section>
   </main>
 
-  <footer class="site-footer wrap"><span>© 2026 Nereo · Work in progress.</span><a href="impressum.html">Impressum</a></footer>
+  <footer class="site-footer wrap"><span data-i18n="footer.note">© 2026 Nereo · Work in progress.</span><a href="impressum.html">Impressum</a></footer>
   <script src="script.js"></script>
 </body>
 </html>

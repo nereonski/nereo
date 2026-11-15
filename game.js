@@ -2302,15 +2302,20 @@ class SpaceGame {
     if (document.hidden || timestamp - (this.lastFrame || 0) < 1000 / 60 - 1) return;
     this.lastFrame = timestamp;
     this.update();
-    if (this.state !== this.lastReportedState) {
+    const lang = window.siteI18n?.lang;
+    if (this.state !== this.lastReportedState || lang !== this.lastReportedLang) {
       if (this.state === 'gameover' && this.score > this.bestScore) {
         this.bestScore = this.score;
         try { localStorage.setItem('space-game-best', String(this.bestScore)); } catch {}
       }
       const status = document.querySelector('.game-status');
-      const messages = { menu: 'Choose Start, or focus the playfield and press Space. Touch controls appear when playing.', playing: 'Playing. Move with arrows or WASD, shoot with Space. Touchscreens: joystick to move, button to shoot.', paused: 'Paused. Choose Pause / Resume, or press P in the playfield.', gameover: `Game over. Score: ${this.score}. Best: ${this.bestScore}. Choose Start / Restart to try again.` };
+      const t = window.siteI18n?.t;
+      const messages = t
+        ? { menu: t('game.status.menu'), playing: t('game.status.playing'), paused: t('game.status.paused'), gameover: t('game.status.gameover', { score: this.score, best: this.bestScore }) }
+        : { menu: 'Choose Start, or focus the playfield and press Space. Touch controls appear when playing.', playing: 'Playing. Move with arrows or WASD, shoot with Space. Touchscreens: joystick to move, button to shoot.', paused: 'Paused. Choose Pause / Resume, or press P in the playfield.', gameover: `Game over. Score: ${this.score}. Best: ${this.bestScore}. Choose Start / Restart to try again.` };
       if (status) status.textContent = messages[this.state] || '';
       this.lastReportedState = this.state;
+      this.lastReportedLang = lang;
     }
     this.draw();
     

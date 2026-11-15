@@ -183,6 +183,29 @@ h2::before {
   padding-block: 8px;
 }
 
+.lang-switch {
+  display: flex;
+  gap: 2px;
+}
+
+.lang-switch button {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.lang-switch button:hover {
+  color: var(--accent);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--line);
+  font-weight: 700;
+}
+
 .theme-toggle {
   min-height: 32px;
   padding: 4px 8px;
