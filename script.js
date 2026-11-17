@@ -25,6 +25,10 @@
       'focus.tech.d': 'Web development, digital systems, and how software is put together.',
       'focus.ai': 'AI',
       'focus.ai.d': 'Using AI tools to explore ideas, work through code, and check the result.',
+      'focus.ai.img': 'Poster: a robot skeleton giving a thumbs-up, captioned “Skynet thanks your support by using AI”.',
+      'egg.title': 'Skynet thanks you.',
+      'egg.open': 'Show a joke about AI',
+      'egg.close': 'Close',
       'focus.os': 'Operating systems',
       'focus.os.d': 'Installing and comparing Windows, macOS, and Linux distributions.',
       'work.site': 'This site',
@@ -70,6 +74,10 @@
       'focus.tech.d': 'Webentwicklung, digitale Systeme und wie Software aufgebaut ist.',
       'focus.ai': 'KI',
       'focus.ai.d': 'KI-Werkzeuge nutzen, um Ideen zu erkunden, Code durchzuarbeiten und das Ergebnis zu prüfen.',
+      'focus.ai.img': 'Poster: ein Roboterskelett mit erhobenem Daumen und dem Text „Skynet dankt dir für deine Unterstützung durch die Nutzung von KI“.',
+      'egg.title': 'Skynet sagt danke.',
+      'egg.open': 'Einen KI-Witz anzeigen',
+      'egg.close': 'Schließen',
       'focus.os': 'Betriebssysteme',
       'focus.os.d': 'Windows, macOS und Linux-Distributionen installieren und vergleichen.',
       'work.site': 'Diese Website',
@@ -115,6 +123,10 @@
       'focus.tech.d': 'Desarrollo web, sistemas digitales y cómo se construye el software.',
       'focus.ai': 'IA',
       'focus.ai.d': 'Usar herramientas de IA para explorar ideas, trabajar el código y revisar el resultado.',
+      'focus.ai.img': 'Póster: un esqueleto robótico con el pulgar arriba y el texto «Skynet agradece tu apoyo por usar IA».',
+      'egg.title': 'Skynet te da las gracias.',
+      'egg.open': 'Mostrar un chiste sobre IA',
+      'egg.close': 'Cerrar',
       'focus.os': 'Sistemas operativos',
       'focus.os.d': 'Instalar y comparar Windows, macOS y distribuciones de Linux.',
       'work.site': 'Este sitio',
@@ -207,6 +219,16 @@
     applyTheme();
     try { localStorage.setItem('theme', theme); } catch { /* Continue without persistence. */ }
   });
+
+  /* ---------- AI easter egg ---------- */
+  const egg = document.querySelector('#skynet-egg');
+  const eggTrigger = document.querySelector('.egg-trigger');
+  if (egg && eggTrigger && typeof egg.showModal === 'function') {
+    eggTrigger.hidden = false;
+    eggTrigger.addEventListener('click', () => egg.showModal());
+    // Clicking the dimmed backdrop (outside the poster) closes it; Esc works natively.
+    egg.addEventListener('click', event => { if (event.target === egg) egg.close(); });
+  }
 
   /* ---------- Frankfurt clock ---------- */
   const clock = document.querySelector('#local-time');

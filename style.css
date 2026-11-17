@@ -248,6 +248,52 @@ h2::before {
   border-bottom: 1px solid var(--line);
 }
 
+.egg-trigger {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+
+.egg-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.egg-dialog {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.egg-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.egg-dialog img {
+  display: block;
+  width: min(260px, 70vw);
+  height: auto;
+}
+
+.egg-dialog form {
+  margin-top: 12px;
+  text-align: right;
+}
+
+.egg-close {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.egg-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .rows dt {
   color: var(--accent);
 }

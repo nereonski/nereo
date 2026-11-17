@@ -57,7 +57,7 @@
           <dd data-i18n="focus.tech.d">Web development, digital systems, and how software is put together.</dd>
         </div>
         <div>
-          <dt data-i18n="focus.ai">AI</dt>
+          <dt><span data-i18n="focus.ai">AI</span> <button class="egg-trigger" type="button" aria-haspopup="dialog" aria-controls="skynet-egg" aria-label="Show a joke about AI" data-i18n-attr="aria-label:egg.open" hidden>[?]</button></dt>
           <dd data-i18n="focus.ai.d">Using AI tools to explore ideas, work through code, and check the result.</dd>
         </div>
         <div>
@@ -89,6 +89,14 @@
       </div>
     </section>
   </main>
+  <dialog id="skynet-egg" class="egg-dialog" aria-label="Skynet thanks you." data-i18n-attr="aria-label:egg.title">
+    <img src="assets/images/skynet-thanks.webp" width="260" height="396" loading="lazy" decoding="async"
+      alt="Poster: a robot skeleton giving a thumbs-up, captioned “Skynet thanks your support by using AI”."
+      data-i18n-attr="alt:focus.ai.img">
+    <form method="dialog">
+      <button type="submit" class="egg-close" data-i18n="egg.close">Close</button>
+    </form>
+  </dialog>
   <footer class="site-footer wrap">
     <span data-i18n="footer.note">© 2026 Nereo · Work in progress.</span>
     <a href="impressum.html">Impressum</a>
