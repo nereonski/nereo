@@ -210,7 +210,7 @@
     toggle?.setAttribute('aria-pressed', String(dark));
     toggle?.setAttribute('aria-label', t(dark ? 'theme.toLight' : 'theme.toDark'));
     if (toggle) toggle.textContent = t(dark ? 'theme.light' : 'theme.dark');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c0c0c' : '#f3f3f0');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c1e21' : '#f3f3f0');
   }
 
   applyLanguage();
